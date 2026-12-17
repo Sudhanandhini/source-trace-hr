@@ -1,3 +1,6 @@
+import heroImg from './assets/hero.jpg'
+import aboutImg from './assets/about-1.jpg'
+
 export const CONTACT = {
   address: '3rd Floor, Bhoomika Sunrise, JP Nagar 8th Phase, Bangalore',
   phone: '+91 96631 52176',
@@ -15,11 +18,12 @@ export const NAV = [
 ]
 
 const u = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=75`
+const px = (id, w = 1200, h = 900) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=${w}&h=${h}`
 
 export const IMAGES = {
-  hero: u('photo-1521737604893-d14cc237f11d'),
-  heroSmall: u('photo-1573497019940-1c28c88b4f3e'),
-  about: u('photo-1522071820081-009f0129c71c'),
+  hero: heroImg,
+  heroSmall: 'https://images.unsplash.com/photo-1589386417686-0d34b5903d23?auto=format&fit=crop&w=320&h=320&crop=focalpoint&fp-x=0.55&fp-y=0.3&fp-z=2.2&q=75',
+  about: aboutImg,
   quote: u('photo-1451187580459-43490279c0fa'),
   why: u('photo-1556761175-b413da4baf72'),
 }
@@ -39,7 +43,7 @@ export const SERVICES = [
     short: 'Outsourcing HR',
     title: 'Outsourcing HR',
     color: 'st-teal',
-    image: u('photo-1552664730-d307ca884978'),
+    image: u('photo-1626863905121-3b0c0ed7b94c'),
     text: 'Save time while we focus on the details. Save money as we protect you from non-compliance issues. Grow and keep your focus on increasing revenue — while you retain full control over your employees.',
     points: ['Save time on the details', 'Stay compliant', 'Focus on revenue growth', 'Full control of your people'],
   },
@@ -48,7 +52,7 @@ export const SERVICES = [
     short: 'Permanent Staffing',
     title: 'Permanent Staffing',
     color: 'st-orange',
-    image: u('photo-1573496359142-b8d87734a5a2'),
+    image: u('photo-1589386417686-0d34b5903d23'),
     text: 'Our permanent staffing solutions give you access to fully screened and qualified candidates in any industry. A strong team of consultants is dedicated to helping your company achieve its business objectives. Our foolproof process ensures we offer the best candidates at any level, with the fastest turnaround time.',
     points: ['Fully screened candidates', 'Any industry, any level', 'Dedicated consultants', 'Fastest turnaround'],
   },

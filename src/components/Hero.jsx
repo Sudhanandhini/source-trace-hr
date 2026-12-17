@@ -37,8 +37,15 @@ export default function Hero() {
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 pb-14 pt-12 sm:px-6 lg:grid-cols-[1.05fr_.95fr] lg:pb-16 lg:pt-16">
         {/* ---------- Copy ---------- */}
         <div className="stagger">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-semibold text-st-ink shadow-sm ring-1 ring-st-ink/10">
-            <Sparkles size={14} className="text-st-orange-deep" /> Bangalore-based HR Sourcing & Staffing
+          <span className="badge-ring group relative inline-flex rounded-full p-[1.5px] shadow-lg shadow-st-orange/15">
+            <span className="relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-white px-4 py-2 text-xs font-semibold text-st-ink">
+              <span className="relative grid h-5 w-5 place-items-center">
+                <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-st-orange/30 [animation-duration:2.4s]" />
+                <Sparkles size={14} className="badge-twinkle relative text-st-orange-deep" />
+              </span>
+              Bangalore-based HR Sourcing & Staffing
+              <span aria-hidden className="badge-shine pointer-events-none absolute inset-y-0 -left-1/3 w-1/3" />
+            </span>
           </span>
 
           <h1 className="mt-6 text-[2.3rem] font-bold leading-[1.08] text-st-ink sm:text-6xl lg:text-[4.1rem]">
@@ -64,9 +71,9 @@ export default function Hero() {
             <a href="#contact" className="shine group inline-flex items-center gap-2 rounded-full bg-st-ink px-8 py-4 font-semibold text-white shadow-xl shadow-st-ink/25 transition hover:-translate-y-0.5 hover:bg-st-blue-deep">
               Hire Talent <ArrowRight size={18} className="transition group-hover:translate-x-1" />
             </a>
-            <a href="#careers" className="inline-flex items-center gap-2 rounded-full border-2 border-st-ink/15 bg-white px-8 py-[14px] font-semibold text-st-ink transition hover:-translate-y-0.5 hover:border-st-teal-deep hover:text-st-teal-deep">
+            {/* <a href="#careers" className="inline-flex items-center gap-2 rounded-full border-2 border-st-ink/15 bg-white px-8 py-[14px] font-semibold text-st-ink transition hover:-translate-y-0.5 hover:border-st-teal-deep hover:text-st-teal-deep">
               <Briefcase size={18} /> Find a Job
-            </a>
+            </a> */}
           </div>
 
           <a href={CONTACT.phoneHref} className="group mt-8 inline-flex items-center gap-3 text-sm text-slate-600">
@@ -90,7 +97,7 @@ export default function Hero() {
 
           {/* main arch photo */}
           <div className="relative mx-auto w-[82%] overflow-hidden rounded-t-full rounded-b-[2.5rem] border-[10px] border-white bg-white shadow-2xl shadow-st-ink/20">
-            <SmartImg src={IMAGES.hero} alt="" fetchPriority="high" className="aspect-[4/5] w-full object-cover" />
+            <SmartImg src={IMAGES.hero} alt="" fetchPriority="high" className="aspect-[4/5] w-full object-cover object-[82%_center]" />
           </div>
 
           {/* secondary round photo */}
@@ -99,7 +106,7 @@ export default function Hero() {
           </div>
 
           {/* floating cards */}
-          <div style={shift(22)} className="absolute right-0 top-[18%] hidden w-52 animate-float sm:block rounded-2xl bg-white/95 p-4 shadow-xl ring-1 ring-st-ink/5 backdrop-blur transition-transform duration-500 ease-out sm:-right-8">
+          <div style={shift(22)} className="absolute right-0 -top-2 hidden w-52 animate-float sm:block rounded-2xl bg-white/95 p-4 shadow-xl ring-1 ring-st-ink/5 backdrop-blur transition-transform duration-500 ease-out sm:-right-8">
             <div className="flex items-center gap-2 text-sm font-semibold text-st-ink">
               <ShieldCheck size={18} className="text-st-teal-deep" /> Candidates screened
             </div>

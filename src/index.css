@@ -103,6 +103,32 @@ button:not(:disabled) { cursor: pointer; }
 .stagger > .timeline-line { opacity: 1 !important; animation: none !important; transform-origin: top; transform: scaleY(0); }
 .stagger.in > .timeline-line { transform: scaleY(1); transition: transform 1.4s var(--ease-out-expo) .1s; }
 
+/* ---------- Hero badge ---------- */
+@property --badge-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.badge-ring {
+  background: conic-gradient(from var(--badge-angle),
+    var(--color-st-orange), var(--color-st-coral), var(--color-st-blue), var(--color-st-teal), var(--color-st-orange));
+  animation: badge-spin 4s linear infinite;
+}
+@keyframes badge-spin { to { --badge-angle: 360deg; } }
+
+.badge-twinkle { animation: twinkle 2.4s var(--ease-spring) infinite; transform-origin: center; }
+@keyframes twinkle {
+  0%, 60%, 100% { transform: scale(1) rotate(0deg); }
+  20% { transform: scale(1.35) rotate(18deg); }
+  40% { transform: scale(.9) rotate(-8deg); }
+}
+
+.badge-shine {
+  background: linear-gradient(100deg, transparent, rgba(253,161,2,.28), rgba(255,255,255,.9), rgba(226,21,67,.18), transparent);
+  transform: skewX(-20deg);
+  animation: badge-sweep 4.5s ease-in-out infinite 1.2s;
+}
+@keyframes badge-sweep {
+  0% { transform: translateX(0) skewX(-20deg); }
+  35%, 100% { transform: translateX(420%) skewX(-20deg); }
+}
+
 /* Light sweep across primary buttons */
 .shine { position: relative; overflow: hidden; isolation: isolate; }
 .shine::after {
