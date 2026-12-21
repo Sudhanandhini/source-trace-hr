@@ -4,11 +4,12 @@ import { CONTACT, INDUSTRIES } from '../data'
 import { SectionTitle } from './ui'
 
 const FAQS = [
-  { q: 'Which industries do you recruit for?', a: `We hire across ${INDUSTRIES.join(', ')} and more — for IT as well as Non-IT roles.` },
-  { q: 'Do you hire at all experience levels?', a: 'Yes. From freshers and entry-level roles to middle management, specialist technical skills and senior leadership — including single “hard-to-fill” positions and large-volume hiring.' },
-  { q: 'Where do you place candidates?', a: 'We are based in Bangalore and place candidates in positions PAN India.' },
+  { q: 'Which industries do you recruit for?', a: `We specialize in Healthcare, IT, Corporate, Sales and Non-IT recruitment, across ${INDUSTRIES.join(', ')} and other business sectors.` },
+  { q: 'Do you hire at all experience levels?', a: 'Yes. We recruit for junior, mid-level and senior-level positions — from individual niche and executive roles to large-scale and bulk hiring projects.' },
+  { q: 'What hiring models do you offer?', a: 'Permanent staffing, bulk hiring, niche & executive hiring, end-to-end recruitment, turnkey recruitment, temporary staffing, and candidate screening & coordination.' },
+  { q: 'Where do you place candidates?', a: 'We are based in Bangalore and provide candidate sourcing and hiring support across multiple locations in India.' },
   { q: 'How do I apply for a job as a candidate?', a: 'Use the “Submit your profile” form in the Careers section, or email your resume directly to ' + CONTACT.email + '.' },
-  { q: 'How are candidates screened?', a: 'Candidates go through thorough initial screening against your organisation’s set standards, followed by verification, short-listing and evaluation before final selection.' },
+  { q: 'How are candidates screened?', a: 'Every candidate is evaluated on experience, skills, suitability and your expectations, followed by initial discussions, interview scheduling and follow-ups through to joining.' },
   { q: 'When can I reach your team?', a: `${CONTACT.hours}. Call ${CONTACT.phone} or email ${CONTACT.email}.` },
 ]
 

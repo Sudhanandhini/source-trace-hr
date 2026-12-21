@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Menu, X, Phone, ArrowUpRight, Mail, Clock } from 'lucide-react'
 import { NAV, CONTACT } from '../data'
-import logo from '../assets/logo.png'
+import Logo from './Logo'
 
 export default function Header() {
   const [open, setOpen] = useState(false)
@@ -48,25 +48,24 @@ export default function Header() {
       className={`fixed inset-x-0 top-0 z-50 px-3 transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)] sm:px-5 ${scrolled ? 'pt-2' : 'pt-4'}`}>
       <nav aria-label="Main"
         className={`mx-auto max-w-7xl rounded-[1.75rem] border transition-all duration-500 ${scrolled || open ? 'border-white/60 bg-white shadow-xl shadow-st-ink/10 backdrop-blur-xl' : 'border-st-ink/5 bg-white/70 shadow-md shadow-st-ink/5 backdrop-blur-md'}`}>
-        <div className={`flex items-center justify-between gap-4 pl-4 pr-3 transition-all duration-500 sm:pl-5 ${scrolled ? 'h-[75px]' : 'h-[100px]'}`}>
+        <div className={`flex items-center justify-between gap-4 pl-4 pr-3 transition-all duration-500 sm:pl-5 ${scrolled ? 'h-[68px]' : 'h-[84px]'}`}>
           {/* Logo */}
-          <a href="#home" className="flex shrink-0 items-center gap-3" aria-label="Source Trace Consultant — home">
-            <img src={logo} alt="Source Trace — Hiring Minds"
-              className={`w-auto transition-all duration-500 ${scrolled ? 'h-[70px]' : 'h-[90px]'}`} />
+          <a href="#home" className="flex shrink-0 items-center gap-3" aria-label="Source Trace Consulting — home">
+            <Logo compact={scrolled} />
           </a>
 
           {/* Desktop links with sliding pill */}
           <ul onMouseLeave={() => setHover(null)}
             className="relative hidden items-center rounded-full bg-st-cream/80 p-1.5 ring-1 ring-st-ink/5 lg:flex">
             <span aria-hidden
-              className={`absolute bottom-1.5 top-1.5 rounded-full bg-st-ink shadow-lg shadow-st-ink/25 transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${pill.ready ? 'opacity-100' : 'opacity-0'}`}
+              className={`absolute bottom-1.5 top-1.5 rounded-full bg-st-blue shadow-lg shadow-st-ink/25 transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${pill.ready ? 'opacity-100' : 'opacity-0'}`}
               style={{ left: pill.left, width: pill.width }} />
             {NAV.map(({ id, label }) => (
               <li key={id}>
                 <a href={`#${id}`} ref={(el) => (links.current[id] = el)}
                   onMouseEnter={() => setHover(id)} onFocus={() => setHover(id)} onBlur={() => setHover(null)}
                   aria-current={active === id ? 'true' : undefined}
-                  className={`relative z-10 block rounded-full px-5 py-2.5 text-[16px] font-semibold transition-colors duration-300 xl:px-6 ${target === id ? 'text-white' : 'text-st-ink hover:text-st-ink'}`}>
+                  className={`relative z-10 block whitespace-nowrap rounded-full px-3.5 py-2.5 text-[15px] font-semibold transition-colors duration-300 xl:px-5 xl:text-[16px] ${target === id ? 'text-white' : 'text-st-ink hover:text-st-ink'}`}>
                   {label}
                   {active === id && (
                     <span aria-hidden className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-st-orange" />
@@ -78,8 +77,8 @@ export default function Header() {
 
           {/* Right actions */}
           <div className="flex items-center gap-2">
-            <a href={CONTACT.phoneHref}
-              className="group hidden items-center gap-3 rounded-full py-1.5 pl-1.5 pr-4 transition hover:bg-st-cream xl:flex">
+            {/* <a href={CONTACT.phoneHref}
+              className="group hidden items-center gap-3 whitespace-nowrap rounded-full py-1.5 pl-1.5 pr-4 transition hover:bg-st-cream 2xl:flex">
               <span className="grid h-10 w-10 place-items-center rounded-full bg-st-teal/15 text-st-teal-deep transition group-hover:bg-st-teal-deep group-hover:text-white">
                 <Phone size={17} />
               </span>
@@ -87,12 +86,12 @@ export default function Header() {
                 <span className="block text-[11px] font-medium uppercase tracking-wider text-slate-500">Call us</span>
                 <span className="text-sm font-semibold text-st-ink">{CONTACT.phone}</span>
               </span>
-            </a>
+            </a> */}
 
             <a href="#contact"
-              className="shine group hidden items-center gap-2 rounded-full bg-st-coral-deep py-2 pl-6 pr-2 text-[15px] font-semibold text-white shadow-lg shadow-st-coral/30 transition hover:-translate-y-0.5 hover:bg-st-rose sm:inline-flex">
+              className="shine group hidden items-center gap-2 whitespace-nowrap rounded-full bg-st-ink py-2 pl-6 pr-2 text-[15px] font-semibold text-white shadow-lg shadow-st-ink/25 transition hover:-translate-y-0.5 hover:bg-st-blue sm:inline-flex lg:hidden xl:inline-flex">
               Hire Talent
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-white/20 transition group-hover:rotate-45 group-hover:bg-white group-hover:text-st-coral-deep">
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-white/20 transition group-hover:rotate-45 group-hover:bg-white group-hover:text-st-blue">
                 <ArrowUpRight size={18} />
               </span>
             </a>
@@ -125,7 +124,7 @@ export default function Header() {
               <a href={CONTACT.phoneHref} className="flex items-center justify-center gap-2 rounded-2xl bg-st-teal-deep px-4 py-3.5 font-semibold text-white">
                 <Phone size={16} /> {CONTACT.phone}
               </a>
-              <a href="#contact" onClick={() => setOpen(false)} className="flex items-center justify-center gap-2 rounded-2xl bg-st-coral-deep px-4 py-3.5 font-semibold text-white">
+              <a href="#contact" onClick={() => setOpen(false)} className="flex items-center justify-center gap-2 rounded-2xl bg-st-ink px-4 py-3.5 font-semibold text-white">
                 Hire Talent <ArrowUpRight size={16} />
               </a>
               <div className="flex flex-col items-center gap-1.5 pt-2 text-xs text-slate-500 sm:col-span-2 sm:flex-row sm:justify-center sm:gap-4">

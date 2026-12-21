@@ -4,6 +4,8 @@ import Hero from './components/Hero'
 import About from './components/About'
 import Services from './components/Services'
 import ServiceFinder from './components/ServiceFinder'
+import Industries from './components/Industries'
+import WhyUs from './components/WhyUs'
 import Careers from './components/Careers'
 import FAQ from './components/FAQ'
 import Contact from './components/Contact'
@@ -30,6 +32,8 @@ export default function App() {
         <About />
         <Services active={service} setActive={setService} />
         {/* <ServiceFinder onPick={pickService} /> */}
+        <Industries />
+        <WhyUs />
         <Careers />
         <FAQ />
         <Contact />

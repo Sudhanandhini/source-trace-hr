@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowUp, Phone, Mail, MapPin, Clock } from 'lucide-react'
-import { NAV, SERVICES, CONTACT } from '../data'
-import logoWhite from '../assets/logo-white.png'
+import { NAV, SERVICES, CONTACT, TAGLINE } from '../data'
+import Logo from './Logo'
 
 export default function Footer({ onPickService }) {
   const [show, setShow] = useState(false)
@@ -14,15 +14,16 @@ export default function Footer({ onPickService }) {
   return (
     <footer className="bg-st-ink text-white/75">
       <div className="brand-bar h-1.5" />
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
-        <div>
-          <div className="inline-block rounded-2xl bg-white p-3"><img src={logoWhite} alt="Source Trace — Hiring Minds" className="h-20 w-auto" /></div>
-          <p className="mt-4 text-sm leading-relaxed">Bangalore-based HR sourcing and staffing partner — connecting great companies with great people, PAN India.</p>
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-4 py-16 sm:px-6 lg:grid-cols-4">
+        <div className="col-span-2 lg:col-span-1">
+          <a href="#home" aria-label="Source Trace Consulting — home"><Logo light /></a>
+          <p className="mt-4 text-sm leading-relaxed">Recruitment and talent acquisition firm, est. 2022 — Healthcare, IT, Corporate, Sales and Non-IT hiring across India.</p>
+          <p className="mt-3 font-script text-xl text-st-orange">{TAGLINE}</p>
         </div>
         <div>
           <h4 className="font-semibold text-white">Quick Links</h4>
           <ul className="mt-4 space-y-2 text-sm">
-            {NAV.map((n) => <li key={n.id}><a href={`#${n.id}`} className="transition hover:pl-1 hover:text-st-orange">{n.label}</a></li>)}
+            {[...NAV.slice(0, -1), { id: 'careers', label: 'Careers' }, NAV[NAV.length - 1]].map((n) => <li key={n.id}><a href={`#${n.id}`} className="transition hover:pl-1 hover:text-st-orange">{n.label}</a></li>)}
           </ul>
         </div>
         <div>
@@ -31,7 +32,7 @@ export default function Footer({ onPickService }) {
             {SERVICES.map((s, n) => <li key={s.key}><a href="#services" onClick={(e) => { e.preventDefault(); onPickService(n) }} className="transition hover:pl-1 hover:text-st-orange">{s.title}</a></li>)}
           </ul>
         </div>
-        <div>
+        <div className="col-span-2 lg:col-span-1">
           <h4 className="font-semibold text-white">Contact</h4>
           <ul className="mt-4 space-y-3 text-sm">
             <li className="flex gap-3"><MapPin size={16} className="mt-0.5 shrink-0 text-st-coral" />{CONTACT.address}</li>
@@ -42,7 +43,7 @@ export default function Footer({ onPickService }) {
         </div>
       </div>
       <div className="border-t border-white/10 py-6 text-center text-xs">
-        Copyright © {new Date().getFullYear()} Source Trace Consultant. All rights reserved.
+        Copyright © {new Date().getFullYear()} Source Trace Consulting. All rights reserved.
       </div>
 
       <a href={CONTACT.phoneHref} aria-label="Call Source Trace"

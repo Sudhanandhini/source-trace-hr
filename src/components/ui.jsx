@@ -79,7 +79,7 @@ export function Tilt({ children, className = '', max = 10 }) {
     <div ref={ref} onMouseMove={move} onMouseLeave={() => setStyle({})} style={style}
       className={`relative transition-transform duration-200 ease-out [transform-style:preserve-3d] ${className}`}>
       {children}
-      <span className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 [background:radial-gradient(240px_circle_at_var(--gx)_var(--gy),rgba(253,161,2,.18),transparent_70%)] group-hover:opacity-100" />
+      <span className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 [background:radial-gradient(240px_circle_at_var(--gx)_var(--gy),rgba(2,169,156,.16),transparent_70%)] group-hover:opacity-100" />
     </div>
   )
 }

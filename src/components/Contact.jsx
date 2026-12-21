@@ -51,9 +51,9 @@ export default function Contact() {
 
             <div className="relative">
               <span className="font-script text-2xl text-st-orange">Get in touch</span>
-              <h2 className="mt-1 text-3xl font-bold leading-tight sm:text-4xl">Let’s find your next great hire</h2>
+              <h2 className="mt-1 text-3xl font-bold leading-tight sm:text-4xl">Let’s Build Your Team Together</h2>
               <div className="brand-bar mt-4 h-1 w-24 origin-left rounded-full" />
-              <p className="mt-5 text-white/70">Tell us what you need — our team will get back to you shortly.</p>
+              <p className="mt-5 text-white/70">Share your hiring requirement — a single niche role or a bulk hiring project — and our team will get back to you shortly.</p>
 
               <ul className="stagger mt-8 space-y-3">
                 {ROWS.map(({ icon: Icon, label, value, href, tone, copy: copyText, copyLabel, external }) => (

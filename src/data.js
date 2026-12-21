@@ -12,8 +12,9 @@ export const CONTACT = {
 export const NAV = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About Us' },
-  { id: 'services', label: 'Service' },
-  { id: 'careers', label: 'Careers' },
+  { id: 'services', label: 'Services' },
+  { id: 'industries', label: 'Industries' },
+  { id: 'why-us', label: 'Why Us' },
   { id: 'contact', label: 'Contact' },
 ]
 
@@ -28,74 +29,81 @@ export const IMAGES = {
   why: u('photo-1556761175-b413da4baf72'),
 }
 
+export const TAGLINE = 'Connecting Talent. Creating Opportunities.'
+export const COMMITMENT = 'The Right Talent, At The Right Time.'
+
 export const SERVICES = [
   {
+    key: 'health',
+    short: 'Healthcare',
+    title: 'Healthcare Recruitment',
+    color: 'st-teal',
+    image: u('photo-1576091160550-2173dba999ef'),
+    text: 'Recruitment solutions for hospitals, healthcare organizations and medical institutions. We source doctors, specialists, intensivists, RMOs, nurses, paramedical professionals and other healthcare staff.',
+    points: ['Doctors & specialists', 'Intensivists & RMOs', 'Nurses & paramedical staff', 'Hospitals & medical institutions'],
+  },
+  {
     key: 'it',
-    short: 'IT & Non-IT',
-    title: 'Recruitment IT & Non-IT',
+    short: 'IT',
+    title: 'IT Recruitment',
     color: 'st-blue',
     image: u('photo-1600880292203-757bb62b4baf'),
-    text: 'We specialise in hiring IT professionals for information technology positions across a variety of industries, along with Non-IT professionals for vast sectors such as Banking, Retail, Insurance and Pharmaceuticals. We also have the skill to design solutions and guide your teams, implement them, track development and measure success criteria.',
-    points: ['IT & technology roles', 'Banking, Retail, Insurance, Pharma', 'Solution design & guidance', 'Measurable success criteria'],
+    text: 'Hiring support for IT and technology companies across technical and non-technical roles, including software development, engineering, technical support, IT infrastructure and other specialized positions.',
+    points: ['Software development', 'Engineering & tech support', 'IT infrastructure', 'Specialized tech positions'],
   },
   {
-    key: 'hr',
-    short: 'Outsourcing HR',
-    title: 'Outsourcing HR',
-    color: 'st-teal',
-    image: u('photo-1626863905121-3b0c0ed7b94c'),
-    text: 'Save time while we focus on the details. Save money as we protect you from non-compliance issues. Grow and keep your focus on increasing revenue — while you retain full control over your employees.',
-    points: ['Save time on the details', 'Stay compliant', 'Focus on revenue growth', 'Full control of your people'],
-  },
-  {
-    key: 'perm',
-    short: 'Permanent Staffing',
-    title: 'Permanent Staffing',
-    color: 'st-orange',
-    image: u('photo-1589386417686-0d34b5903d23'),
-    text: 'Our permanent staffing solutions give you access to fully screened and qualified candidates in any industry. A strong team of consultants is dedicated to helping your company achieve its business objectives. Our foolproof process ensures we offer the best candidates at any level, with the fastest turnaround time.',
-    points: ['Fully screened candidates', 'Any industry, any level', 'Dedicated consultants', 'Fastest turnaround'],
-  },
-  {
-    key: 'rpo',
-    short: 'RPO',
-    title: 'Recruitment Process Outsourcing (RPO)',
-    color: 'st-coral',
-    image: u('photo-1542744173-8e7e53415bb0'),
-    text: 'RPO addresses end-to-end requirements from clients across levels — ideal for start-ups, new projects, plant expansion, scaling teams and geographical expansion. It saves significant time and money, removes the need for an in-house recruiting team, and lets us mobilise our resources for large-volume hiring, personnel management, administration and logistics.',
-    points: ['End-to-end hiring', 'Start-ups & expansions', 'Large-volume responses', 'Reasonable costs'],
-  },
-  {
-    key: 'train',
-    short: 'Training & Development',
-    title: 'Training and Development',
+    key: 'corp',
+    short: 'Corporate',
+    title: 'Corporate Recruitment',
     color: 'st-ink',
-    image: u('photo-1517245386807-bb43f82c33c4'),
-    text: 'An intensive programme covering all things recruitment — from sourcing to screening to interviewing — so you can identify the best candidates and ensure a smooth onboarding process. We also enhance general and professional skills: leadership, motivation, attitude and more, covering skill gaps, future learning and change management.',
-    points: ['Sourcing to interviewing', 'Leadership & soft skills', 'Close skill gaps', 'Change management'],
+    image: u('photo-1542744173-8e7e53415bb0'),
+    text: 'End-to-end recruitment support for corporate functions such as HR, Finance, Administration, Operations, Customer Support, Business Development and Management.',
+    points: ['HR, Finance & Admin', 'Operations', 'Customer Support', 'Business Development & Management'],
+  },
+  {
+    key: 'sales',
+    short: 'Sales & BD',
+    title: 'Sales & Business Development Recruitment',
+    color: 'st-orange',
+    image: u('photo-1556761175-b413da4baf72'),
+    text: 'Sourcing sales executives, relationship managers, business development professionals, team leaders and sales management talent across industries.',
+    points: ['Sales executives', 'Relationship managers', 'BD professionals & team leaders', 'Sales management talent'],
+  },
+  {
+    key: 'nonit',
+    short: 'Non-IT & Other',
+    title: 'Non-IT & Other Industry Recruitment',
+    color: 'st-coral',
+    image: u('photo-1589386417686-0d34b5903d23'),
+    text: 'Recruitment support across BFSI, FMCG, Retail, Telecom, Manufacturing, Engineering, BPO/ITES, Logistics and other business sectors.',
+    points: ['BFSI, FMCG & Retail', 'Telecom & Manufacturing', 'Engineering & Logistics', 'BPO / ITES'],
   },
 ]
 
-export const INDUSTRIES = ['IT', 'Telecom', 'Banking', 'Insurance', 'Pharmaceuticals', 'Engineering', 'Consulting', 'Management', 'Education', 'Retail']
-
-export const VALUES = ['Continual Improvement', 'Total Quality Management', 'Deployment', 'Doing right things at right time']
-
-export const FEATURES = [
-  'Maintains complete database of employees',
-  'Maintains complete organisation database (companies, locations, divisions, departments)',
-  'Facilitates manpower projection for future periods',
-  'Maintains manpower requisition details',
-  'Maintains applicant databank',
-  'Keeps track of all recruitment activities',
-  'Applicant verification',
-  'Applicant short-listing',
-  'Applicant evaluation',
-  'Final selection',
+export const SOLUTIONS = [
+  { title: 'Permanent Staffing', text: 'Recruitment for junior, mid-level and senior management positions.' },
+  { title: 'Bulk Hiring', text: 'Scalable recruitment support for organizations with high-volume manpower requirements.' },
+  { title: 'Niche & Executive Hiring', text: 'Targeted sourcing and headhunting for specialized and leadership positions.' },
+  { title: 'End-to-End Recruitment', text: 'From understanding job requirements and candidate sourcing to screening, interview coordination and joining follow-ups.' },
+  { title: 'Turnkey Recruitment', text: 'Dedicated recruitment support for large-scale hiring projects.' },
+  { title: 'Temporary Staffing', text: 'Staffing support based on client requirements.' },
+  { title: 'Candidate Screening & Coordination', text: 'Profile evaluation, initial discussions, interview scheduling and candidate follow-ups.' },
 ]
+
+export const INDUSTRIES = ['Healthcare', 'IT & Technology', 'BFSI', 'FMCG', 'Retail', 'Telecom', 'Manufacturing', 'Engineering', 'BPO / ITES', 'Logistics']
+
+export const LEVELS = ['Junior', 'Mid-level', 'Senior & Leadership']
 
 export const WHY = [
-  { title: 'Specialised team', text: 'A dedicated team manages the connection between candidate and brand, recruiting to your organisation’s standards in the interview process.' },
-  { title: 'Right fit, every time', text: 'We examine and take the skilled, talented person who fits your team — aligning only exceptional people to the top jobs.' },
-  { title: 'Thorough screening', text: 'Candidates are screened against your organisation’s set standards before they move to the next round of interviews.' },
-  { title: 'Experienced professionals', text: 'Our experts handle a broad range of industries and complex resource needs with confidence.' },
+  { title: 'Multi-Industry Expertise', text: 'Recruitment capabilities across Healthcare, IT, Corporate, Sales and Non-IT sectors.' },
+  { title: 'Customized Hiring Solutions', text: 'Recruitment strategies designed around individual client requirements.' },
+  { title: 'Dedicated Recruitment Support', text: 'Focused sourcing and coordination throughout the hiring process.' },
+  { title: 'Extensive Sourcing Network', text: 'Access to candidates through job portals, professional networks, referrals, databases and direct sourcing.' },
+  { title: 'Quality-Focused Screening', text: 'Candidate evaluation based on experience, skills, suitability and client expectations.' },
+  { title: 'Timely Delivery', text: 'Structured recruitment processes with a focus on agreed hiring timelines.' },
+  { title: 'Flexible Hiring Models', text: 'Support for individual positions, niche requirements and bulk recruitment projects.' },
+  { title: 'Pan-India Recruitment', text: 'Candidate sourcing and hiring support across multiple locations in India.' },
 ]
+
+export const MISSION = 'To deliver reliable, efficient and customized recruitment solutions by connecting organizations with the right talent while creating meaningful career opportunities for candidates.'
+export const VISION = 'To become a trusted recruitment partner for businesses across India, recognized for our industry knowledge, professional approach, quality hiring and long-term client relationships.'

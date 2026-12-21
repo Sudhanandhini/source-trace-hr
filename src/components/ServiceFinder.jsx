@@ -8,28 +8,28 @@ const QUESTIONS = [
   {
     q: 'What do you need help with?',
     a: [
-      { label: 'Filling specific open roles', score: { it: 2, perm: 2 } },
-      { label: 'Running our whole hiring process', score: { rpo: 3 } },
-      { label: 'Managing HR operations & compliance', score: { hr: 3 } },
-      { label: 'Upskilling our team / recruiters', score: { train: 3 } },
+      { label: 'Doctors, nurses or medical staff', score: { health: 3 } },
+      { label: 'Technology & software roles', score: { it: 3 } },
+      { label: 'HR, Finance, Admin or Operations', score: { corp: 3 } },
+      { label: 'Sales & business development', score: { sales: 3 } },
     ],
   },
   {
     q: 'How many people are you hiring?',
     a: [
-      { label: '1 – 5 positions', score: { perm: 2, it: 1 } },
-      { label: '5 – 25 positions', score: { it: 2, perm: 1, rpo: 1 } },
-      { label: '25+ / scaling a new team or site', score: { rpo: 3 } },
-      { label: 'Not hiring right now', score: { hr: 2, train: 2 } },
+      { label: '1 – 5 positions', score: { corp: 1 } },
+      { label: '5 – 25 positions', score: { sales: 1 } },
+      { label: '25+ / bulk hiring', score: { nonit: 1, sales: 1 } },
+      { label: 'Not sure yet', score: { corp: 1 } },
     ],
   },
   {
     q: 'Which kind of roles?',
     a: [
-      { label: 'IT / technology', score: { it: 3 } },
-      { label: 'Banking, Retail, Insurance, Pharma…', score: { it: 2, perm: 1 } },
-      { label: 'Leadership & senior management', score: { perm: 3 } },
-      { label: 'A mix across levels', score: { rpo: 2, perm: 1 } },
+      { label: 'Hospitals & healthcare', score: { health: 2 } },
+      { label: 'IT / technology companies', score: { it: 2 } },
+      { label: 'BFSI, FMCG, Retail, Manufacturing…', score: { nonit: 3 } },
+      { label: 'Corporate / mixed', score: { corp: 2 } },
     ],
   },
 ]
