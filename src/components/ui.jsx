@@ -59,6 +59,16 @@ export function useReveal() {
   }, [])
 }
 
+export function Field({ label, error, children }) {
+  return (
+    <label className="block">
+      <span className="mb-1.5 block text-sm font-medium text-st-ink">{label}</span>
+      {children}
+      {error && <span role="alert" className="mt-1 block text-xs font-medium text-st-rose">{error}</span>}
+    </label>
+  )
+}
+
 export const inputCls =
   'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-st-teal focus:ring-4 focus:ring-st-teal/15'
 

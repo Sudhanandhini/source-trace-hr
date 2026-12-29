@@ -1,5 +1,5 @@
 import logo from '../assets/logo.png'
-import logoFull from '../assets/logo-full.png'
+import logoFull from '../assets/logo.png'
 
 /* Brand logo artwork.
    default = mark + name (header; the tagline would be unreadable at that size).
@@ -14,6 +14,6 @@ export default function Logo({ full = false, compact = false, className = '' }) 
   }
   return (
     <img src={logo} alt="" width="640" height="357"
-      className={`w-auto shrink-0 transition-all duration-500 ${compact ? 'h-[58px]' : 'h-[72px]'} ${className}`} />
+      className={`w-auto shrink-0 transition-all duration-500 ${compact ? 'h-[75px]' : 'h-[90px]'} ${className}`} />
   )
 }

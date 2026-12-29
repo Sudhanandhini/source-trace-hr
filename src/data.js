@@ -1,5 +1,9 @@
 import heroImg from './assets/hero.jpg'
 import aboutImg from './assets/about-1.jpg'
+import teamImg from './assets/about.jpg'
+
+// Link to a page of this site: to('services'), to('services', '#it'), to('hire-talent', '?service=it')
+export const to = (page = '', suffix = '') => `${import.meta.env.BASE_URL}${page ? `${page}/` : ''}${suffix}`
 
 export const CONTACT = {
   address: '3rd Floor, Bhoomika Sunrise, JP Nagar 8th Phase, Bangalore',
@@ -10,12 +14,24 @@ export const CONTACT = {
 }
 
 export const NAV = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About Us' },
-  { id: 'services', label: 'Services' },
-  { id: 'industries', label: 'Industries' },
-  { id: 'why-us', label: 'Why Us' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'home', label: 'Home', href: to() },
+  { id: 'about', label: 'About Us', href: to('about') },
+  { id: 'services', label: 'Services', href: to('services') },
+  { id: 'industries', label: 'Industries', href: to('industries') },
+  { id: 'why-us', label: 'Why Us', href: to('why-us') },
+  { id: 'careers', label: 'Careers', href: to('careers') },
+  { id: 'contact', label: 'Contact', href: to('contact') },
+]
+
+export const EMPLOYER_LINKS = [
+  { label: 'Hire Talent', href: to('hire-talent') },
+  { label: 'Executive Search', href: to('executive-search') },
+  { label: 'Partner With Us', href: to('partner-with-us') },
+]
+
+export const CANDIDATE_LINKS = [
+  { label: 'Current Job Openings', href: to('careers', '#openings') },
+  { label: 'Submit Your Resume', href: to('careers', '#submit-resume') },
 ]
 
 const u = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=75`
@@ -27,6 +43,15 @@ export const IMAGES = {
   about: aboutImg,
   quote: u('photo-1451187580459-43490279c0fa'),
   why: u('photo-1556761175-b413da4baf72'),
+  team: teamImg,
+  boardroom: u('photo-1542744173-8e7e53415bb0'),
+  handshake: u('photo-1521791136064-7986c2920216'),
+  highFive: u('photo-1600880292203-757bb62b4baf'),
+  factory: u('photo-1581091226825-a6a2a5aee158'),
+  candidate: u('photo-1589386417686-0d34b5903d23'),
+  executive: u('photo-1560250097-0b93528c311a'),
+  meeting: u('photo-1553877522-43269d4ea984'),
+  professional: u('photo-1573164713988-8665fc963095'),
 }
 
 export const TAGLINE = 'Connecting Talent. Creating Opportunities.'
@@ -91,6 +116,8 @@ export const SOLUTIONS = [
 ]
 
 export const INDUSTRIES = ['Healthcare', 'IT & Technology', 'BFSI', 'FMCG', 'Retail', 'Telecom', 'Manufacturing', 'Engineering', 'BPO / ITES', 'Logistics']
+
+export const CITIES = ['Bangalore', 'Hyderabad', 'Chennai', 'Mumbai', 'Pune', 'Delhi NCR', 'Kolkata']
 
 export const LEVELS = ['Junior', 'Mid-level', 'Senior & Leadership']
 

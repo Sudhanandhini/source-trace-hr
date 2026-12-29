@@ -2,7 +2,7 @@ import {
   Eye, Target, Gem, Zap, Timer, Quote, Compass, Search, ShieldCheck, Headset, ArrowRight,
   Building2, ClipboardList, FileText, Briefcase, Handshake, Workflow, UserSearch, ListChecks, CalendarCheck, UserCheck, BadgeCheck,
 } from 'lucide-react'
-import { IMAGES, INDUSTRIES, MISSION, VISION, COMMITMENT } from '../data'
+import { IMAGES, INDUSTRIES, MISSION, VISION, COMMITMENT, to } from '../data'
 import { SectionTitle, SmartImg } from './ui'
 
 const MV = [
@@ -47,7 +47,7 @@ export default function About() {
   return (
     <section id="about" className="relative bg-white pt-20 lg:pt-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionTitle eyebrow="About Source Trace Consulting" title="Building Teams, Empowering Businesses" />
+        <SectionTitle eyebrow="Who we are" title="A Recruitment Firm Built on Passion" />
 
         <div className="grid items-center gap-14 lg:grid-cols-2">
           <div className="reveal from-left relative">
@@ -154,7 +154,7 @@ export default function About() {
                 From individual niche requirements to large-scale and bulk hiring projects, we offer flexible and
                 cost-effective recruitment solutions tailored to each client’s needs.
               </p>
-              <a href="#services" className="group mt-3 inline-flex items-center gap-2 font-semibold text-st-blue-deep">
+              <a href={to('services')} className="group mt-3 inline-flex items-center gap-2 font-semibold text-st-blue-deep">
                 Explore our services <ArrowRight size={16} className="transition group-hover:translate-x-1" />
               </a>
             </div>

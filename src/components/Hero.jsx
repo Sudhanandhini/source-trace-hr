@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Briefcase, Sparkles, ShieldCheck, MapPin, Layers, Phone } from 'lucide-react'
-import { IMAGES, CONTACT, TAGLINE } from '../data'
+import { IMAGES, CONTACT, TAGLINE, to } from '../data'
 import { SmartImg, Counter, reducedMotion } from './ui'
 
 const WORDS = ['Healthcare Talent', 'IT Professionals', 'Corporate Hires', 'Sales Leaders', 'Non-IT Experts']
@@ -72,10 +72,13 @@ export default function Hero() {
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
-            <a href="#contact" className="shine group inline-flex items-center gap-2 rounded-full bg-st-ink px-8 py-4 font-semibold text-white shadow-xl shadow-st-ink/25 transition hover:-translate-y-0.5 hover:bg-st-blue-deep">
+            <a href={to('hire-talent')} className="shine group inline-flex items-center gap-2 rounded-full bg-st-ink px-8 py-4 font-semibold text-white shadow-xl shadow-st-ink/25 transition hover:-translate-y-0.5 hover:bg-st-blue-deep">
               Hire Talent <ArrowRight size={18} className="transition group-hover:translate-x-1" />
             </a>
-            {/* <a href="#careers" className="inline-flex items-center gap-2 rounded-full border-2 border-st-ink/15 bg-white px-8 py-[14px] font-semibold text-st-ink transition hover:-translate-y-0.5 hover:border-st-teal-deep hover:text-st-teal-deep">
+            <a href={to('executive-search')} className="inline-flex items-center gap-2 rounded-full border-2 border-st-ink/15 bg-white px-8 py-[14px] font-semibold text-st-ink transition hover:-translate-y-0.5 hover:border-st-teal-deep hover:text-st-teal-deep">
+              Executive Search
+            </a>
+            {/* <a href={to('careers')} className="inline-flex items-center gap-2 rounded-full border-2 border-st-ink/15 bg-white px-8 py-[14px] font-semibold text-st-ink transition hover:-translate-y-0.5 hover:border-st-teal-deep hover:text-st-teal-deep">
               <Briefcase size={18} /> Find a Job
             </a> */}
           </div>

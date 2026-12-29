@@ -1,5 +1,5 @@
 import { ArrowRight, Layers, SlidersHorizontal, Headset, Network, ShieldCheck, Timer, Shuffle, MapPinned } from 'lucide-react'
-import { WHY, IMAGES, COMMITMENT } from '../data'
+import { WHY, IMAGES, COMMITMENT, to } from '../data'
 import { SmartImg, Tilt } from './ui'
 
 const ICONS = [Layers, SlidersHorizontal, Headset, Network, ShieldCheck, Timer, Shuffle, MapPinned]
@@ -18,17 +18,17 @@ export default function WhyUs() {
         <div className="reveal from-left relative flex flex-col overflow-hidden rounded-[2rem] bg-st-ink text-white lg:sticky lg:top-28 lg:self-start">
           <div aria-hidden className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-st-orange/25 blur-3xl" />
           <div className="relative p-8 sm:p-10">
-            <span className="font-script text-2xl text-st-orange">Why Choose Source Trace Consulting?</span>
-            <h2 className="mt-1 text-3xl font-bold leading-tight sm:text-4xl">Your Recruitment Partner for Every Hiring Need</h2>
+            <span className="font-script text-2xl text-st-orange">Why partner with us?</span>
+            <h2 className="mt-1 text-3xl font-bold leading-tight sm:text-4xl">Why Choose Source Trace Consulting?</h2>
             <div className="brand-bar mt-4 h-1 w-24 origin-left rounded-full" />
             <p className="mt-5 max-w-md text-white/75">
               Multi-industry expertise, customized strategies and dedicated support. {COMMITMENT}
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <a href="#contact" className="shine group inline-flex items-center gap-2 rounded-full bg-st-orange px-6 py-3 text-sm font-semibold text-st-night transition hover:-translate-y-0.5 hover:bg-white">
+              <a href={to('hire-talent')} className="shine group inline-flex items-center gap-2 rounded-full bg-st-orange px-6 py-3 text-sm font-semibold text-st-night transition hover:-translate-y-0.5 hover:bg-white">
                 Start hiring <ArrowRight size={16} className="transition group-hover:translate-x-1" />
               </a>
-              <a href="#careers" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-semibold transition hover:bg-white/10">
+              <a href={to('careers')} className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-semibold transition hover:bg-white/10">
                 Looking for a job?
               </a>
             </div>
@@ -38,7 +38,7 @@ export default function WhyUs() {
               <SmartImg src={IMAGES.why} alt="Recruitment consultants meeting with a client" className="aspect-[16/9] w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-st-ink/70 to-transparent" />
               <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-xs font-semibold text-st-ink shadow-lg">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-st-teal" /> Why partner with us
+                <span className="h-2 w-2 animate-pulse rounded-full bg-st-teal" /> Recruitment across India
               </div>
             </div>
           </div>

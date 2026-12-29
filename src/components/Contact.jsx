@@ -1,8 +1,7 @@
-import { useState } from 'react'
-import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, Copy, ArrowUpRight, Building2, UserSearch, Navigation } from 'lucide-react'
-import { CONTACT, SERVICES } from '../data'
-import { inputCls, useToast } from './ui'
-import { Field } from './Careers'
+import { MapPin, Phone, Mail, Clock, Copy, ArrowUpRight, Building2, UserSearch, Navigation } from 'lucide-react'
+import { CONTACT, to } from '../data'
+import { useToast } from './ui'
+import EnquiryForm from './EnquiryForm'
 
 const MAP_QUERY = 'Bhoomika Sunrise, JP Nagar 8th Phase, Bangalore'
 const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`
@@ -15,31 +14,14 @@ const ROWS = [
 ]
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', company: '', email: '', phone: '', service: '', message: '' })
-  const [errors, setErrors] = useState({})
-  const [sent, setSent] = useState(false)
-  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
   const [toast, toastNode] = useToast()
 
   const copy = async (text, label) => {
     try { await navigator.clipboard.writeText(text); toast(`${label} copied`) } catch { toast('Copy not available') }
   }
 
-  const submit = (e) => {
-    e.preventDefault()
-    const er = {}
-    if (!form.name.trim()) er.name = 'Please enter your name'
-    if (!/^\S+@\S+\.\S+$/.test(form.email)) er.email = 'Enter a valid email'
-    if (!form.message.trim()) er.message = 'Tell us a little about your requirement'
-    setErrors(er)
-    if (Object.keys(er).length) return
-    const body = `Name: ${form.name}\nCompany: ${form.company || '-'}\nEmail: ${form.email}\nPhone: ${form.phone || '-'}\nService: ${form.service || '-'}\n\n${form.message}`
-    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`Enquiry – ${form.service || 'General'}`)}&body=${encodeURIComponent(body)}`
-    setSent(true)
-  }
-
   return (
-    <section id="contact" className="bg-white py-20 lg:py-28">
+    <section id="contact" className="bg-white py-16 lg:py-24">
       {toastNode}
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="reveal grid overflow-hidden rounded-[2.25rem] bg-white shadow-2xl shadow-st-ink/10 ring-1 ring-slate-100 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
@@ -51,7 +33,7 @@ export default function Contact() {
 
             <div className="relative">
               <span className="font-script text-2xl text-st-orange">Get in touch</span>
-              <h2 className="mt-1 text-3xl font-bold leading-tight sm:text-4xl">Let’s Build Your Team Together</h2>
+              <h2 className="mt-1 text-3xl font-bold leading-tight sm:text-4xl">Talk to Our Team</h2>
               <div className="brand-bar mt-4 h-1 w-24 origin-left rounded-full" />
               <p className="mt-5 text-white/70">Share your hiring requirement — a single niche role or a bulk hiring project — and our team will get back to you shortly.</p>
 
@@ -101,66 +83,12 @@ export default function Contact() {
 
           {/* ---------- Form ---------- */}
           <div className="p-5 sm:p-10 lg:p-12">
-            {sent ? (
-              <div className="flex h-full flex-col items-center justify-center py-16 text-center">
-                <span className="grid h-20 w-20 animate-[pop_.7s_var(--ease-spring)_both] place-items-center rounded-full bg-st-teal/15">
-                  <CheckCircle2 size={44} className="text-st-teal-deep" />
-                </span>
-                <h3 className="mt-5 text-3xl font-bold text-st-ink">Thank you!</h3>
-                <p className="mt-2 max-w-sm text-slate-600">Your email app has opened with your enquiry — just press send and our team will reach out shortly.</p>
-                <button onClick={() => setSent(false)} className="mt-6 text-sm font-semibold text-st-coral-deep hover:underline">Send another enquiry</button>
-              </div>
-            ) : (
-              <form onSubmit={submit} noValidate>
-                {/* Audience switch */}
-                <div className="grid grid-cols-2 rounded-full bg-st-cream p-1.5 ring-1 ring-st-ink/5 sm:inline-grid">
-                  <span className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-st-ink px-3 py-2.5 text-[13px] font-semibold text-white shadow sm:px-5 sm:text-sm">
-                    <Building2 size={16} className="hidden min-[400px]:block" /> I want to hire
-                  </span>
-                  <a href="#careers" className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 py-2.5 text-[13px] font-semibold text-st-ink transition hover:text-st-teal-deep sm:px-5 sm:text-sm">
-                    <UserSearch size={16} className="hidden min-[400px]:block" /> I’m job hunting
-                  </a>
-                </div>
-
-                <h3 className="mt-7 text-2xl font-bold text-st-ink sm:text-3xl">Tell us about your requirement</h3>
-
-                {/* Service chips */}
-                <fieldset className="mt-6">
-                  <legend className="mb-2.5 text-sm font-medium text-st-ink">Service you’re interested in</legend>
-                  <div className="flex flex-wrap gap-2">
-                    {SERVICES.map((s) => {
-                      const on = form.service === s.title
-                      return (
-                        <button type="button" key={s.key} aria-pressed={on}
-                          onClick={() => setForm({ ...form, service: on ? '' : s.title })}
-                          className={`rounded-full border px-4 py-2 text-sm font-medium transition ${on ? 'border-st-teal-deep bg-st-teal-deep text-white shadow-md' : 'border-slate-200 bg-white text-st-ink hover:border-st-teal hover:bg-st-teal/5'}`}>
-                          {on && <span className="mr-1">✓</span>}{s.short}
-                        </button>
-                      )
-                    })}
-                  </div>
-                </fieldset>
-
-                <div className="mt-6 grid gap-5 sm:grid-cols-2">
-                  <Field label="Name *" error={errors.name}><input className={inputCls} value={form.name} onChange={set('name')} placeholder="Your name" autoComplete="name" /></Field>
-                  <Field label="Company"><input className={inputCls} value={form.company} onChange={set('company')} placeholder="Company name" autoComplete="organization" /></Field>
-                  <Field label="Email *" error={errors.email}><input type="email" className={inputCls} value={form.email} onChange={set('email')} placeholder="you@company.com" autoComplete="email" /></Field>
-                  <Field label="Phone"><input type="tel" className={inputCls} value={form.phone} onChange={set('phone')} placeholder="+91 ..." autoComplete="tel" /></Field>
-                  <div className="sm:col-span-2">
-                    <Field label="Requirement *" error={errors.message}>
-                      <textarea rows={4} className={inputCls} value={form.message} onChange={set('message')} placeholder="Roles, number of positions, location, timelines..." />
-                    </Field>
-                  </div>
-                </div>
-
-                <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-xs text-slate-500">Submitting opens your email app with these details filled in.</p>
-                  <button className="shine group inline-flex items-center justify-center gap-2 rounded-full bg-st-coral-deep px-8 py-4 font-semibold text-white shadow-lg shadow-st-coral/30 transition hover:-translate-y-0.5 hover:bg-st-rose">
-                    Send enquiry <Send size={18} className="transition group-hover:translate-x-1" />
-                  </button>
-                </div>
-              </form>
-            )}
+            {/* Shortcuts to the dedicated forms */}
+            <div className="mb-8 flex flex-wrap gap-x-7 gap-y-3 border-b border-slate-200 pb-6 text-sm font-semibold text-st-blue-deep">
+              <a href={to('hire-talent')} className="inline-flex items-center gap-2 hover:underline"><Building2 size={17} /> Submit a hiring requirement</a>
+              <a href={to('careers')} className="inline-flex items-center gap-2 hover:underline"><UserSearch size={17} /> I’m looking for a job</a>
+            </div>
+            <EnquiryForm kind="general" />
           </div>
         </div>
       </div>

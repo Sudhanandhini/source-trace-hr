@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import {
   HeartPulse, Cpu, Landmark, ShoppingBasket, Store, RadioTower, Factory, HardHat, Headphones, Truck, Layers, ArrowRight, ChevronRight,
 } from 'lucide-react'
-import { INDUSTRIES, LEVELS } from '../data'
+import { INDUSTRIES, LEVELS, to } from '../data'
 import { SectionTitle, SmartImg, reducedMotion } from './ui'
 
 const img = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1100&h=800&q=75`
 
-const INFO = {
+export const INFO = {
   'Healthcare': { icon: HeartPulse, image: img('photo-1579684385127-1ef15d508118'), roles: ['Doctors', 'Specialists', 'Nurses', 'Paramedical'],
     text: 'Doctors, specialists, intensivists, RMOs, nurses and paramedical staff for hospitals, healthcare organizations and medical institutions.' },
   'IT & Technology': { icon: Cpu, image: img('photo-1517694712202-14dd9538aa97'), roles: ['Developers', 'Engineers', 'Tech support', 'IT infra'],
@@ -38,10 +38,13 @@ const LADDER = [
 
 const ROTATE_MS = 5000
 
+// Links such as /industries/?sector=BFSI#industries open on that sector
+const LINKED = INDUSTRIES.indexOf(new URLSearchParams(window.location.search).get('sector'))
+
 export default function Industries() {
-  const [active, setActive] = useState(0)
+  const [active, setActive] = useState(Math.max(0, LINKED))
   const [paused, setPaused] = useState(false)
-  const auto = !reducedMotion()
+  const auto = LINKED < 0 && !reducedMotion()
   const name = INDUSTRIES[active]
   const info = INFO[name] ?? { icon: Layers, roles: [], text: '' }
   const Icon = info.icon
@@ -71,8 +74,8 @@ export default function Industries() {
       <div aria-hidden className="ind-drift absolute -right-32 top-1/3 h-96 w-96 rounded-full bg-st-blue/10 blur-3xl [animation-delay:-6s]" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionTitle eyebrow="Industries we serve" title="Industry-Focused Hiring Expertise"
-          sub="Recruitment support across diverse sectors, for junior, mid-level and senior-level positions across India." />
+        <SectionTitle eyebrow="Industries we serve" title="Find Your Sector"
+          sub="Pick an industry to see the roles we recruit for." />
 
         {/* Industry explorer */}
         <div className="reveal grid gap-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-6"
@@ -132,7 +135,7 @@ export default function Industries() {
                   <li key={r} className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-sm font-medium backdrop-blur">{r}</li>
                 ))}
               </ul>
-              <a href="#contact" className="shine group mt-7 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-st-ink transition hover:-translate-y-0.5 hover:bg-st-orange hover:text-st-night">
+              <a href={to('hire-talent', `?industry=${encodeURIComponent(name)}`)} className="shine group mt-7 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-st-ink transition hover:-translate-y-0.5 hover:bg-st-orange hover:text-st-night">
                 Hire for {name} <ArrowRight size={16} className="transition group-hover:translate-x-1" />
               </a>
             </div>
@@ -146,7 +149,7 @@ export default function Industries() {
               <span className="font-script text-2xl text-st-coral-deep">Hiring for every level</span>
               <h3 className="mt-1 text-2xl font-bold text-st-ink sm:text-3xl">From first roles to leadership</h3>
               <p className="mt-3 max-w-md text-slate-600">Junior, mid-level and senior-level positions, plus niche and executive search for leadership roles.</p>
-              <a href="#contact" className="group mt-5 inline-flex items-center gap-2 font-semibold text-st-blue-deep">
+              <a href={to('hire-talent')} className="group mt-5 inline-flex items-center gap-2 font-semibold text-st-blue-deep">
                 Discuss your requirement <ArrowRight size={16} className="transition group-hover:translate-x-1" />
               </a>
             </div>
