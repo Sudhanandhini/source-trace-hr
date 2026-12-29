@@ -8,7 +8,7 @@ import { SectionTitle, SmartImg, reducedMotion } from './ui'
 const img = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1100&h=800&q=75`
 
 export const INFO = {
-  'Healthcare': { icon: HeartPulse, image: img('photo-1579684385127-1ef15d508118'), roles: ['Doctors', 'Specialists', 'Nurses', 'Paramedical'],
+  'Healthcare': { icon: HeartPulse, image: img('photo-1519494026892-80bbd2d6fd0d'), roles: ['Doctors', 'Specialists', 'Nurses', 'Paramedical'],
     text: 'Doctors, specialists, intensivists, RMOs, nurses and paramedical staff for hospitals, healthcare organizations and medical institutions.' },
   'IT & Technology': { icon: Cpu, image: img('photo-1517694712202-14dd9538aa97'), roles: ['Developers', 'Engineers', 'Tech support', 'IT infra'],
     text: 'Technical and non-technical talent for software development, engineering, technical support, IT infrastructure and specialized positions.' },
@@ -20,11 +20,11 @@ export const INFO = {
     text: 'Store, sales and operations teams for retail businesses — from individual positions to bulk hiring.' },
   'Telecom': { icon: RadioTower, image: img('photo-1544197150-b99a580bb7a8'), roles: ['Sales', 'Technical', 'Customer support'],
     text: 'Sales, technical and customer support professionals for telecom companies.' },
-  'Manufacturing': { icon: Factory, image: img('photo-1581091226825-a6a2a5aee158'), roles: ['Plant', 'Production', 'Quality'],
+  'Manufacturing': { icon: Factory, image: img('photo-1567789884554-0b844b597180'), roles: ['Plant', 'Production', 'Quality'],
     text: 'Plant, production, engineering and quality professionals for manufacturing organizations.' },
   'Engineering': { icon: HardHat, image: img('photo-1504307651254-35680f356dfd'), roles: ['Design', 'Site', 'Projects'],
     text: 'Engineers and project professionals across design, site and project management roles.' },
-  'BPO / ITES': { icon: Headphones, image: img('photo-1553877522-43269d4ea984'), roles: ['Voice', 'Non-voice', 'Team leaders'],
+  'BPO / ITES': { icon: Headphones, image: img('photo-1587560699334-cc4ff634909a'), roles: ['Voice', 'Non-voice', 'Team leaders'],
     text: 'Voice and non-voice executives, team leaders and managers — including high-volume hiring.' },
   'Logistics': { icon: Truck, image: img('photo-1586528116311-ad8dd3c8310d'), roles: ['Operations', 'Fleet', 'Warehouse'],
     text: 'Operations, fleet and warehouse professionals for logistics and supply-chain businesses.' },

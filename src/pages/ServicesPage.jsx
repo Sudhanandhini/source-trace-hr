@@ -3,6 +3,7 @@ import PageHero from '../components/PageHero'
 import Button from '../components/Button'
 import Services from '../components/Services'
 import ClosingCta from '../components/ClosingCta'
+import Pathways from '../components/Pathways'
 
 export default function ServicesPage() {
   return (
@@ -13,6 +14,7 @@ export default function ServicesPage() {
         <Button href={to('executive-search')} kind="outline">Executive Search</Button>
       </PageHero>
       <Services />
+      <Pathways />
       <ClosingCta />
     </>
   )

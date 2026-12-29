@@ -6,8 +6,8 @@ import Button from './Button'
 
 const EMPLOYERS = [
   { icon: Building2, title: 'Hire Talent', text: 'Submit a hiring requirement, from one role to a bulk project.', href: to('hire-talent'), image: IMAGES.team },
-  { icon: Crown, title: 'Executive Search', text: 'Senior management, leadership and critical positions.', href: to('executive-search'), image: IMAGES.executive },
-  { icon: Handshake, title: 'Partner With Us', text: 'Vendor empanelment and staffing partnerships.', href: to('partner-with-us'), image: IMAGES.meeting },
+  { icon: Crown, title: 'Executive Search', text: 'Senior management, leadership and critical positions.', href: to('executive-search'), image: IMAGES.dashboard },
+  { icon: Handshake, title: 'Partner With Us', text: 'Vendor empanelment and staffing partnerships.', href: to('partner-with-us'), image: IMAGES.analytics },
 ]
 
 const ROTATE_MS = 4500
@@ -63,7 +63,7 @@ export default function Pathways() {
         {/* Candidates */}
         <div className="reveal mt-4 grid items-center overflow-hidden rounded-[2rem] bg-st-cream md:grid-cols-[minmax(0,3fr)_minmax(0,7fr)]">
           <div className="relative h-48 overflow-hidden md:h-full md:min-h-56">
-            <SmartImg src={IMAGES.professional} alt="" className="path-pan absolute inset-0 h-full w-full object-cover object-[80%_30%]" />
+            <SmartImg src={IMAGES.laptop} alt="" className="path-pan absolute inset-0 h-full w-full object-cover object-center" />
           </div>
           <div className="flex flex-col gap-6 p-6 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
             <div>

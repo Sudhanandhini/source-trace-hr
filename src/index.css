@@ -151,6 +151,13 @@ button:not(:disabled) { cursor: pointer; }
 @keyframes path-pan { from { transform: scale(1.02); } to { transform: scale(1.14) translateX(-2%); } }
 .ind-zoom { animation: path-pan 14s ease-in-out infinite alternate; }
 
+/* ---------- Home: why us tiles ---------- */
+/* Icons redraw themselves one tile after another */
+.why-draw > * { stroke-dasharray: 100; animation: why-draw 7s var(--ease-out-expo) var(--draw-delay, 0s) infinite both; }
+@keyframes why-draw { 0% { stroke-dashoffset: 100; } 35%, 100% { stroke-dashoffset: 0; } }
+.why-ghost { animation: why-ghost 9s ease-in-out infinite; }
+@keyframes why-ghost { 0%, 100% { transform: rotate(-6deg); } 50% { transform: translate(-12px, 12px) rotate(8deg); } }
+
 /* ---------- Closing call to action: mosaic ---------- */
 .mosaic-turn { animation: mosaic-turn 16s var(--ease-out-expo) infinite; }
 @keyframes mosaic-turn {

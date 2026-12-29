@@ -35,7 +35,7 @@ export default function WhyUs() {
           </div>
           <div className="relative mt-auto px-8 pb-8 sm:px-10 sm:pb-10">
             <div className="relative overflow-hidden rounded-3xl">
-              <SmartImg src={IMAGES.why} alt="Recruitment consultants meeting with a client" className="aspect-[16/9] w-full object-cover" />
+              <SmartImg src={IMAGES.why} alt="Laptop showing charts and reports" className="aspect-[16/9] w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-st-ink/70 to-transparent" />
               <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-xs font-semibold text-st-ink shadow-lg">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-st-teal" /> Recruitment across India

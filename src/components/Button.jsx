@@ -9,7 +9,7 @@ const STYLES = {
 
 export default function Button({ href, kind = 'primary', arrow = false, children }) {
   return (
-    <a href={href} className={`group inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 font-semibold transition hover:-translate-y-0.5 ${STYLES[kind]}`}>
+    <a href={href} className={`group inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 text-[15px] font-semibold sm:px-7 sm:text-base transition hover:-translate-y-0.5 ${STYLES[kind]}`}>
       {children}
       {arrow && <ArrowRight size={18} className="transition group-hover:translate-x-1" />}
     </a>

@@ -4,7 +4,7 @@ import { SmartImg, Tilt } from './ui'
 
 export const BG = { 'st-blue': 'bg-st-blue-deep', 'st-teal': 'bg-st-teal-deep', 'st-orange': 'bg-st-orange text-st-night!', 'st-coral': 'bg-st-coral-deep', 'st-ink': 'bg-st-ink' }
 export const TXT = { 'st-blue': 'text-st-blue-deep', 'st-teal': 'text-st-teal-deep', 'st-orange': 'text-st-orange-deep', 'st-coral': 'text-st-coral-deep', 'st-ink': 'text-st-ink' }
-const SOL_ICONS = [UserPlus, UsersRound, Crown, Workflow, Building, CalendarClock, ClipboardCheck]
+export const SOL_ICONS = [UserPlus, UsersRound, Crown, Workflow, Building, CalendarClock, ClipboardCheck]
 const SOL_TONES = [
   { icon: 'bg-st-orange text-st-night', num: 'text-st-orange/30', bar: 'bg-st-orange' },
   { icon: 'bg-st-blue-deep text-white', num: 'text-st-blue/25', bar: 'bg-st-blue-deep' },

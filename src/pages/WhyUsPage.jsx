@@ -18,7 +18,7 @@ const SOURCES = ['Job portals', 'Headhunting', 'LinkedIn networks', 'Press adver
 export default function WhyUsPage() {
   return (
     <>
-      <PageHero crumb="Why Us" title="Your Recruitment Partner for Every Hiring Need" image={IMAGES.highFive} imageAlt="Two colleagues celebrating at a desk"
+      <PageHero crumb="Why Us" title="Your Recruitment Partner for Every Hiring Need" image={IMAGES.dashboard} imageAlt="Analytics dashboard on a screen"
         sub="Multi-industry expertise, recruitment strategies built around your requirements, and one team that stays with you from first brief to joining day.">
         <Button href={to('hire-talent')} arrow>Hire Talent</Button>
         <Button href={to('partner-with-us')} kind="outline">Partner With Us</Button>

@@ -8,7 +8,7 @@ import ClosingCta from '../components/ClosingCta'
 export default function IndustriesPage() {
   return (
     <>
-      <PageHero crumb="Industries" title="Industry-Focused Hiring Expertise" image={IMAGES.factory} imageAlt="Engineer working on a production line"
+      <PageHero crumb="Industries" title="Industry-Focused Hiring Expertise" image={IMAGES.factory} imageAlt="Robotic car assembly line"
         sub="Recruitment support across diverse sectors, for junior, mid-level and senior-level positions across India.">
         <Button href={to('hire-talent')} arrow>Hire Talent</Button>
       </PageHero>

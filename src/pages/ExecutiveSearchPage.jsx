@@ -30,7 +30,7 @@ const NEXT = [
 export default function ExecutiveSearchPage() {
   return (
     <>
-      <PageHero crumb="Executive Search" title="Find the Leaders Who Move Your Business Forward" image={IMAGES.boardroom} imageAlt="Leadership team meeting in a boardroom"
+      <PageHero crumb="Executive Search" title="Find the Leaders Who Move Your Business Forward" image={IMAGES.boardroom} imageAlt="Meeting room in a modern office"
         sub="Targeted search and headhunting for senior management, leadership and critical positions across India.">
         <Button href="#enquiry" arrow>Start a Search</Button>
         <Button href={to('careers', '#submit-resume')} kind="outline">I’m a Senior Professional</Button>
