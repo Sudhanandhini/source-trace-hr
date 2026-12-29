@@ -48,7 +48,7 @@ export default function Header() {
       className={`fixed inset-x-0 top-0 z-50 px-3 transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)] sm:px-5 ${scrolled ? 'pt-2' : 'pt-4'}`}>
       <nav aria-label="Main"
         className={`mx-auto max-w-7xl rounded-[1.75rem] border transition-all duration-500 ${scrolled || open ? 'border-white/60 bg-white shadow-xl shadow-st-ink/10 backdrop-blur-xl' : 'border-st-ink/5 bg-white/70 shadow-md shadow-st-ink/5 backdrop-blur-md'}`}>
-        <div className={`flex items-center justify-between gap-4 pl-4 pr-3 transition-all duration-500 sm:pl-5 ${scrolled ? 'h-[68px]' : 'h-[84px]'}`}>
+        <div className={`flex items-center justify-between gap-4 pl-4 pr-3 transition-all duration-500 sm:pl-5 ${scrolled ? 'h-[68px]' : 'h-[90px]'}`}>
           {/* Logo */}
           <a href="#home" className="flex shrink-0 items-center gap-3" aria-label="Source Trace Consulting — home">
             <Logo compact={scrolled} />

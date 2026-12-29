@@ -16,7 +16,7 @@ export default function Footer({ onPickService }) {
       <div className="brand-bar h-1.5" />
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-4 py-16 sm:px-6 lg:grid-cols-4">
         <div className="col-span-2 lg:col-span-1">
-          <a href="#home" aria-label="Source Trace Consulting — home"><Logo light /></a>
+          <a href="#home" aria-label="Source Trace Consulting — home"><Logo full /></a>
           <p className="mt-4 text-sm leading-relaxed">Recruitment and talent acquisition firm, est. 2022 — Healthcare, IT, Corporate, Sales and Non-IT hiring across India.</p>
           <p className="mt-3 font-script text-xl text-st-orange">{TAGLINE}</p>
         </div>

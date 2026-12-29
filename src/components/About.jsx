@@ -245,7 +245,7 @@ export default function About() {
             exceed expectations and build business success.
           </blockquote>
           <figcaption className="mt-6">
-            <div className="font-semibold uppercase tracking-wider text-st-orange">Meenakshi Pandey</div>
+            <div className="font-semibold uppercase tracking-wider text-st-orange">Meenakshi Vajpai</div>
             <div className="text-sm text-white/70">Managing Director</div>
           </figcaption>
         </figure>
