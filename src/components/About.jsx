@@ -157,7 +157,7 @@ export default function About() {
                 </div>
               </div>
 
-              <ol className="stagger relative mt-8 grid gap-5 sm:grid-cols-5 sm:gap-3">
+              <ol className="stagger relative mt-8 grid gap-5 sm:grid-cols-5 sm:gap-1">
                 <span aria-hidden className="absolute left-[22px] top-2 bottom-2 w-0.5 bg-gradient-to-b from-st-orange via-st-coral to-st-teal sm:hidden" />
                 <span aria-hidden className="absolute left-[10%] right-[10%] top-[26px] hidden h-0.5 bg-gradient-to-r from-st-orange via-st-coral to-st-teal sm:block" />
                 {PIPELINE.map(({ text, icon: Icon, c }, n) => (
@@ -211,7 +211,7 @@ export default function About() {
             exceed expectations and build business success.
           </blockquote>
           <figcaption className="mt-6">
-            <div className="font-semibold uppercase tracking-wider text-st-orange">Meenakshi Vajpai</div>
+            <div className="font-semibold uppercase tracking-wider text-st-orange">Meenakshi Bajpai</div>
             <div className="text-sm text-white/70">Managing Director</div>
           </figcaption>
         </figure>

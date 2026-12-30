@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { CONTACT } from '../data'
 
 export const reducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -67,6 +68,12 @@ export function Field({ label, error, children }) {
       {error && <span role="alert" className="mt-1 block text-xs font-medium text-st-rose">{error}</span>}
     </label>
   )
+}
+
+/* The email address; in narrow columns it wraps after "sourcetrace" instead of mid-word. */
+export function EmailText() {
+  const [start, ...rest] = CONTACT.email.split(/(?=consulting)/)
+  return <span className="min-w-0 break-words">{start}<wbr />{rest.join('')}</span>
 }
 
 export const inputCls =

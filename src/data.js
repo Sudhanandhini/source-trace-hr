@@ -9,7 +9,7 @@ export const CONTACT = {
   address: '3rd Floor, Bhoomika Sunrise, JP Nagar 8th Phase, Bangalore',
   phone: '+91 96631 52176',
   phoneHref: 'tel:+919663152176',
-  email: 'sourcetraceconsulting@gmail.com',
+  email: 'hr@sourcetraceconsulting.com',
   hours: 'Monday – Saturday, 9\u00a0AM\u00a0–\u00a07\u00a0PM',
 }
 
@@ -54,6 +54,7 @@ export const IMAGES = {
 }
 
 export const TAGLINE = 'Connecting Talent. Creating Opportunities.'
+export const TAGLINE_SHORT = 'Find. Hire. Grow.'
 export const COMMITMENT = 'The Right Talent, At The Right Time.'
 
 export const SERVICES = [

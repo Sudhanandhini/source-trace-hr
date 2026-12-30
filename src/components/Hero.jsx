@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Briefcase, Sparkles, ShieldCheck, MapPin, Layers, Phone } from 'lucide-react'
-import { IMAGES, CONTACT, TAGLINE, to } from '../data'
+import { IMAGES, CONTACT, TAGLINE, TAGLINE_SHORT, to } from '../data'
 import { SmartImg, Counter, reducedMotion } from './ui'
 
 const WORDS = ['Healthcare Talent', 'IT Professionals', 'Corporate Hires', 'Sales Leaders', 'Non-IT Experts']
@@ -48,7 +48,9 @@ export default function Hero() {
             </span>
           </span>
 
-          <h1 className="mt-6 text-[1.8rem] font-bold leading-[1.12] text-st-ink sm:text-5xl lg:text-[3.35rem]">
+          <p className="mt-5 font-display text-xl font-bold tracking-wide text-st-blue sm:text-2xl">{TAGLINE_SHORT}</p>
+
+          <h1 className="mt-3 font-hero! text-[1.65rem] font-bold leading-[1.15] text-st-ink sm:text-[2.6rem] lg:text-[2.85rem]">
             We find the right
             <span className="sr-only">healthcare talent, IT professionals, corporate hires, sales leaders and Non-IT experts</span>
             <span aria-hidden="true" className="relative block h-[1.22em] overflow-hidden">
@@ -83,7 +85,7 @@ export default function Hero() {
             </a> */}
           </div>
 
-          <a href={CONTACT.phoneHref} className="group mt-8 inline-flex items-center gap-3 text-sm text-slate-600">
+          {/* <a href={CONTACT.phoneHref} className="group mt-8 inline-flex items-center gap-3 text-sm text-slate-600">
             <span className="grid h-10 w-10 place-items-center rounded-full bg-st-teal/15 text-st-teal-deep transition group-hover:bg-st-teal-deep group-hover:text-white">
               <Phone size={16} />
             </span>
@@ -91,7 +93,7 @@ export default function Hero() {
               <span className="block font-semibold text-st-ink">{CONTACT.phone}</span>
               {CONTACT.hours}
             </span>
-          </a>
+          </a> */}
         </div>
 
         {/* ---------- Visual composition ---------- */}
@@ -113,12 +115,12 @@ export default function Hero() {
           </div>
 
           {/* floating cards */}
-          <div style={shift(22)} className="absolute right-0 -top-2 hidden w-52 animate-float sm:block rounded-2xl bg-white/95 p-4 shadow-xl ring-1 ring-st-ink/5 backdrop-blur transition-transform duration-500 ease-out sm:-right-8">
+          <div style={shift(22)} className="absolute right-0 -top-2 hidden w-52 animate-float sm:block rounded-2xl bg-white/95 p-4 shadow-xl ring-1 ring-st-ink/5 backdrop-blur transition-transform duration-500 ease-out sm:-right-8 lg:-right-2 min-[85rem]:-right-8">
             <div className="flex items-center gap-2 text-sm font-semibold text-st-ink">
               <ShieldCheck size={18} className="text-st-teal-deep" /> Quality screening
             </div>
             <div className="mt-3 space-y-2">
-              {[['Experience', 'w-full', 'bg-st-teal'], ['Skills', 'w-4/5', 'bg-st-orange'], ['Suitability', 'w-3/5', 'bg-st-coral']].map(([l, w, c]) => (
+              {[['Experience', 'w-full', 'bg-st-blue'], ['Skills', 'w-4/5', 'bg-st-teal'], ['Suitability', 'w-3/5', 'bg-st-yellow']].map(([l, w, c]) => (
                 <div key={l}>
                   <div className="flex justify-between text-[11px] text-slate-500"><span>{l}</span><span>✓</span></div>
                   <div className="mt-1 h-1.5 rounded-full bg-slate-100"><div className={`h-full rounded-full ${w} ${c}`} /></div>

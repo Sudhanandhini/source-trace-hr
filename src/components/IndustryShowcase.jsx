@@ -68,7 +68,7 @@ export default function IndustryShowcase() {
                   onMouseEnter={() => pick(n)} onFocus={() => pick(n)}
                   className="relative flex items-center gap-4 border-b border-white/25 py-4 lg:py-5">
                   <Icon size={24} aria-hidden className={`shrink-0 transition duration-500 ${on ? 'scale-115 text-st-orange' : 'text-white/75'}`} />
-                  <span className={`font-display text-xl font-bold transition duration-500 lg:text-2xl ${on ? 'translate-x-1.5 text-white' : 'text-white/80'}`}>{name}</span>
+                  <span className={`font-display text-xl font-bold transition duration-500 xl:text-2xl ${on ? 'translate-x-1.5 text-white' : 'text-white/80'}`}>{name}</span>
                   <ArrowUpRight size={22} aria-hidden className={`ml-auto shrink-0 text-st-orange transition duration-500 ${on ? '' : '-translate-x-2 translate-y-2 opacity-0'}`} />
                   <span aria-hidden className={`absolute inset-x-0 -bottom-px h-0.5 origin-left bg-st-orange transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] ${on ? 'scale-x-100' : 'scale-x-0'}`} />
                 </a>

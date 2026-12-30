@@ -27,6 +27,7 @@
 
   --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-hero: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-script: "Dancing Script", cursive;
 
   --animate-marquee: marquee 35s linear infinite;

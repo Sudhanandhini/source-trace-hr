@@ -1,6 +1,6 @@
 import { MapPin, Phone, Mail, Clock, Copy, ArrowUpRight, Building2, UserSearch, Navigation } from 'lucide-react'
 import { CONTACT, to } from '../data'
-import { useToast } from './ui'
+import { EmailText, useToast } from './ui'
 import EnquiryForm from './EnquiryForm'
 
 const MAP_QUERY = 'Bhoomika Sunrise, JP Nagar 8th Phase, Bangalore'
@@ -48,7 +48,7 @@ export default function Contact() {
                       {href ? (
                         <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined}
                           className="block break-words text-[15px] font-semibold leading-snug hover:text-st-orange">
-                          {label === 'Email us' ? <>{value.split('@')[0]}<wbr />@{value.split('@')[1]}</> : value}
+                          {label === 'Email us' ? <EmailText /> : value}
                         </a>
                       ) : (
                         <div className="text-[15px] font-semibold leading-snug">{value}</div>
@@ -82,7 +82,7 @@ export default function Contact() {
           </aside>
 
           {/* ---------- Form ---------- */}
-          <div className="p-5 sm:p-10 lg:p-12">
+          <div className="flex flex-col p-5 sm:p-10 lg:p-12">
             {/* Shortcuts to the dedicated forms */}
             <div className="mb-8 flex flex-wrap gap-x-7 gap-y-3 border-b border-slate-200 pb-6 text-sm font-semibold text-st-blue-deep">
               <a href={to('hire-talent')} className="inline-flex items-center gap-2 hover:underline"><Building2 size={17} /> Submit a hiring requirement</a>

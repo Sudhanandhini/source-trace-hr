@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { ArrowUp, Phone, Mail, MapPin, Clock } from 'lucide-react'
 import { NAV, SERVICES, EMPLOYER_LINKS, CANDIDATE_LINKS, CONTACT, TAGLINE, to } from '../data'
 import Logo from './Logo'
+import { EmailText } from './ui'
 
 export default function Footer() {
   const [show, setShow] = useState(false)
@@ -47,7 +48,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-3 text-sm">
             <li className="flex gap-3"><MapPin size={16} className="mt-0.5 shrink-0 text-st-coral" />{CONTACT.address}</li>
             <li><a href={CONTACT.phoneHref} className="flex gap-3 hover:text-st-orange"><Phone size={16} className="shrink-0 text-st-teal" />{CONTACT.phone}</a></li>
-            <li><a href={`mailto:${CONTACT.email}`} className="flex gap-3 hover:text-st-orange"><Mail size={16} className="shrink-0 text-st-orange" /><span className="min-w-0 break-words">{CONTACT.email.split('@')[0]}<wbr />@{CONTACT.email.split('@')[1]}</span></a></li>
+            <li><a href={`mailto:${CONTACT.email}`} className="flex gap-3 hover:text-st-orange"><Mail size={16} className="shrink-0 text-st-orange" /><EmailText /></a></li>
             <li className="flex gap-3"><Clock size={16} className="shrink-0 text-st-blue" />{CONTACT.hours}</li>
           </ul>
         </div>
