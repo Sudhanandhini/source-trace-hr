@@ -1,4 +1,6 @@
 import { spawn } from 'node:child_process'
+import { copyFileSync, existsSync } from 'node:fs'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -29,9 +31,20 @@ const phpServer = () => ({
   },
 })
 
+// Puts the email settings into the build as api/.env, where send.php reads them and api/.htaccess blocks
+// browsers. The build then contains the email password, so share it only with the server.
+const mailSettings = () => ({
+  name: 'mail-settings',
+  apply: 'build',
+  writeBundle({ dir }) {
+    if (existsSync(file('./.env'))) copyFileSync(file('./.env'), join(dir, 'api', '.env'))
+    else this.warn('.env is missing, so the forms in this build cannot send email. See .env.example.')
+  },
+})
+
 export default defineConfig({
   appType: 'mpa',
-  plugins: [react(), tailwindcss(), phpServer()],
+  plugins: [react(), tailwindcss(), phpServer(), mailSettings()],
   base: '/source-trace/',
   server: {
     proxy: {

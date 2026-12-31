@@ -1,0 +1,4 @@
+# Browsers may not open hidden files such as .env
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>

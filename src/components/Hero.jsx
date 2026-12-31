@@ -34,7 +34,7 @@ export default function Hero() {
       <div aria-hidden style={shift(30)} className="absolute -right-20 top-10 h-[28rem] w-[28rem] rounded-full bg-st-teal/15 blur-3xl transition-transform duration-700 ease-out" />
       <div aria-hidden style={shift(-15)} className="absolute bottom-0 left-1/3 h-64 w-64 rounded-full bg-st-coral/15 blur-3xl transition-transform duration-700 ease-out" />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 pb-14 pt-12 sm:px-6 lg:grid-cols-[1.05fr_.95fr] lg:pb-16 lg:pt-16">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 pb-14 pt-12 sm:px-6 lg:grid-cols-[1.05fr_.95fr] lg:pb-16 lg:pt-16 mb-4">
         {/* ---------- Copy ---------- */}
         <div className="stagger">
           <span className="badge-ring group relative inline-flex rounded-full p-[1.5px] shadow-lg shadow-st-orange/15">
@@ -48,9 +48,9 @@ export default function Hero() {
             </span>
           </span>
 
-          <p className="mt-5 font-display text-xl font-bold tracking-wide text-st-blue sm:text-2xl">{TAGLINE_SHORT}</p>
+          {/* <p className="mt-5 font-display text-xl font-bold tracking-wide text-st-blue sm:text-2xl">{TAGLINE_SHORT}</p> */}
 
-          <h1 className="mt-3 font-hero! text-[1.65rem] font-bold leading-[1.15] text-st-ink sm:text-[2.6rem] lg:text-[2.85rem]">
+          <h1 className="mt-5 font-hero! text-[1.4rem] font-bold leading-[1.15] text-st-ink sm:text-[2.6rem] lg:text-[2.85rem]">
             We find the right
             <span className="sr-only">healthcare talent, IT professionals, corporate hires, sales leaders and Non-IT experts</span>
             <span aria-hidden="true" className="relative block h-[1.22em] overflow-hidden">
@@ -120,7 +120,7 @@ export default function Hero() {
               <ShieldCheck size={18} className="text-st-teal-deep" /> Quality screening
             </div>
             <div className="mt-3 space-y-2">
-              {[['Experience', 'w-full', 'bg-st-blue'], ['Skills', 'w-4/5', 'bg-st-teal'], ['Suitability', 'w-3/5', 'bg-st-yellow']].map(([l, w, c]) => (
+              {[['Experience', 'w-full', 'bg-st-blue'], ['Skills', 'w-4/5', 'bg-st-teal'], ['Suitability', 'w-3/5', 'bg-st-yellow'], ['Communication', 'w-[70%]', 'bg-st-coral-deep']].map(([l, w, c]) => (
                 <div key={l}>
                   <div className="flex justify-between text-[11px] text-slate-500"><span>{l}</span><span>✓</span></div>
                   <div className="mt-1 h-1.5 rounded-full bg-slate-100"><div className={`h-full rounded-full ${w} ${c}`} /></div>

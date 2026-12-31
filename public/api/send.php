@@ -32,12 +32,11 @@ function reply(int $status, array $data): void
     exit;
 }
 
-// Finds .env in the folders above the web root, where a browser cannot reach it.
+// Reads .env from this folder (the build puts it here), or else from the folders above the web root.
 function loadEnv(): array
 {
-    $dir = realpath($_SERVER['DOCUMENT_ROOT']) ?: '';
-    for ($i = 0; $i < 3; $i++) {
-        $dir = dirname($dir);
+    $root = realpath($_SERVER['DOCUMENT_ROOT']) ?: '';
+    foreach ([__DIR__, dirname($root), dirname($root, 2), dirname($root, 3)] as $dir) {
         $lines = @file("$dir/.env", FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
         if (!$lines) continue;
         $env = [];
@@ -46,7 +45,7 @@ function loadEnv(): array
         }
         if (isset($env['SMTP_HOST'])) return $env;
     }
-    throw new RuntimeException('.env with SMTP_HOST not found above the web root');
+    throw new RuntimeException('.env with SMTP_HOST not found');
 }
 
 function tooManySends(): bool
